@@ -15,6 +15,8 @@ class MessageFieldBox extends StatelessWidget {
 
     final textController = TextEditingController();
 
+    final focusNode = FocusNode();
+
     final inputDecoration = InputDecoration(
       filled: true,
       suffixIcon: IconButton(
@@ -39,11 +41,12 @@ class MessageFieldBox extends StatelessWidget {
     return TextFormField(
       controller: textController,
       decoration: inputDecoration,
+      focusNode: focusNode,
       onFieldSubmitted: (value) {
         print('OnFieldSubmitted $value');
         textController.clear();
+        focusNode.requestFocus();
       },
-      
     );
   }
 }
