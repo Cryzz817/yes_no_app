@@ -13,11 +13,16 @@ class MessageFieldBox extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
     );
 
+    final textController = TextEditingController();
+
     final inputDecoration = InputDecoration(
       filled: true,
       suffixIcon: IconButton(
         onPressed: () {
-          print("enviado");
+          //print("enviado");
+          final textValue = textController.value.text;
+          print('$textValue');
+          textController.clear();
         }, ////voidColbor
         icon: Icon(Icons.send_outlined),
       ),
@@ -32,13 +37,13 @@ class MessageFieldBox extends StatelessWidget {
     );
     */
     return TextFormField(
+      controller: textController,
       decoration: inputDecoration,
       onFieldSubmitted: (value) {
         print('OnFieldSubmitted $value');
+        textController.clear();
       },
-      onChanged: (value) {
-        print("OnChange $value");
-      },
+      
     );
   }
 }
