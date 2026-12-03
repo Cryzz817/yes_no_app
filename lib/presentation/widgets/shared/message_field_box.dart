@@ -1,0 +1,44 @@
+import 'package:material_ui/material_ui.dart';
+
+class MessageFieldBox extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    //final size = MediaQuery.of(context).size;
+    final colors = Theme.of(context).colorScheme;
+
+    final outlineInputBorder = OutlineInputBorder(
+      borderSide: BorderSide(color: colors.primary),
+      borderRadius: BorderRadius.circular(20),
+    );
+
+    final inputDecoration = InputDecoration(
+      filled: true,
+      suffixIcon: IconButton(
+        onPressed: () {
+          print("enviado");
+        }, ////voidColbor
+        icon: Icon(Icons.send_outlined),
+      ),
+      enabledBorder: outlineInputBorder,
+      focusedBorder: outlineInputBorder,
+    );
+
+    /* return Container(
+      color: Colors.red,
+      height: 30,
+      width: size.width* 0.90,
+    );
+    */
+    return TextFormField(
+      decoration: inputDecoration,
+      onFieldSubmitted: (value) {
+        print('OnFieldSubmitted $value');
+      },
+      onChanged: (value) {
+        print("OnChange $value");
+      },
+    );
+  }
+}
