@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 class HerMessageBubble extends StatelessWidget {
-  const new({super.key});
+  final String text;
+  const new({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class HerMessageBubble extends StatelessWidget {
           //width: 200,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            child: Text("Hola Mundo", style: TextStyle(color: Colors.white)),
+            child: Text(text, style: TextStyle(color: Colors.white)),
           ),
         ),
         SizedBox(height: 5),
@@ -46,12 +47,14 @@ class _ImageBubble extends StatelessWidget {
           if (loadingProgress == null) {
             return child;
           }
-          return Center(child: CircularProgressIndicator(
-            value: loadingProgress.expectedTotalBytes != null
-            ? loadingProgress.cumulativeBytesLoaded/
-            loadingProgress.expectedTotalBytes!
-            : null
-          ),);
+          return Center(
+            child: CircularProgressIndicator(
+              value: loadingProgress.expectedTotalBytes != null
+                  ? loadingProgress.cumulativeBytesLoaded /
+                        loadingProgress.expectedTotalBytes!
+                  : null,
+            ),
+          );
         },
       ),
     );

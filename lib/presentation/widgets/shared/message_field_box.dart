@@ -22,7 +22,8 @@ class MessageFieldBox extends StatelessWidget {
       suffixIcon: IconButton(
         onPressed: () {
           //print("enviado");
-          final textValue = textController.value.text;
+          final textValue = textController.value.text.trim();
+          if (textValue.isEmpty) return;
           print('$textValue');
           textController.clear();
         }, ////voidColbor
@@ -43,10 +44,14 @@ class MessageFieldBox extends StatelessWidget {
       decoration: inputDecoration,
       focusNode: focusNode,
       onFieldSubmitted: (value) {
-        print('OnFieldSubmitted $value');
+        final textValue = value.trim();
+        if (textValue.isEmpty) return;
+        print('OnFieldSubmitted $textValue');
         textController.clear();
         focusNode.requestFocus();
       },
     );
+    
+    
   }
 }
