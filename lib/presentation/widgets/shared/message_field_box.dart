@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yes_no_app/presentation/screens/providers/chat_provider.dart';
 
 class MessageFieldBox extends StatelessWidget {
   const new({super.key});
@@ -7,6 +9,7 @@ class MessageFieldBox extends StatelessWidget {
   Widget build(BuildContext context) {
     //final size = MediaQuery.of(context).size;
     final colors = Theme.of(context).colorScheme;
+    final chatProvider = context.watch<ChatProvider>();
 
     final outlineInputBorder = OutlineInputBorder(
       borderSide: BorderSide(color: colors.primary),
@@ -24,7 +27,7 @@ class MessageFieldBox extends StatelessWidget {
           //print("enviado");
           final textValue = textController.value.text.trim();
           if (textValue.isEmpty) return;
-          print('$textValue');
+          chatProvider.sendMessage(textValue);
           textController.clear();
         }, ////voidColbor
         icon: Icon(Icons.send_outlined),
@@ -47,11 +50,10 @@ class MessageFieldBox extends StatelessWidget {
         final textValue = value.trim();
         if (textValue.isEmpty) return;
         print('OnFieldSubmitted $textValue');
+        chatProvider.sendMessage(textValue);
         textController.clear();
         focusNode.requestFocus();
       },
     );
-    
-    
   }
 }

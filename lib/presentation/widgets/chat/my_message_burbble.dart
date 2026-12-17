@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:yes_no_app/domain/entities/message.dart';
 
 class MyMessageBurbble extends StatelessWidget {
-  final String text;
-  const new({super.key, required this.text});
+  final Message message;
+
+  const new({super.key, required this.message});
+
+  
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +23,7 @@ class MyMessageBurbble extends StatelessWidget {
           //width: 200,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            child: Text(
-              text,
-              style: TextStyle(color: Colors.white),
-            ),
+            child: Text(message.text, style: TextStyle(color: Colors.white),),
           ),
         ),
         SizedBox(height: 10),

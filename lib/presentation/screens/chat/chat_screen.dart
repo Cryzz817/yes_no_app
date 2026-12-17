@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yes_no_app/domain/entities/message.dart';
+import 'package:yes_no_app/presentation/screens/providers/chat_provider.dart';
 import 'package:yes_no_app/presentation/widgets/chat/her_message_bubble.dart';
 import 'package:yes_no_app/presentation/widgets/chat/my_message_burbble.dart';
 import 'package:yes_no_app/presentation/widgets/shared/message_field_box.dart';
@@ -27,22 +30,11 @@ class ChatScreen extends StatelessWidget {
 }
 
 class _ChatView extends StatelessWidget {
-  const _ChatView({super.key});
-
-  static const List<String> herMessages = [
-    "¡Hola! ¿Cómo va el proyecto?",
-    "Qué bien suena, ¿ya lo probaste?",
-    "Genial, cualquier cosa me dices.",
-  ];
-
-  static const List<String> myMessages = [
-    "¡Hola! Bien, ya casi lo tengo.",
-    "Sí, ya cambié la lista y las burbujas.",
-    "¡Gracias! Ahora sigo con lo último.",
-  ];
+  const _ChatView();
 
   @override
   Widget build(BuildContext context) {
+    final chatProvider = context.watch<ChatProvider>();
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -50,12 +42,12 @@ class _ChatView extends StatelessWidget {
           children: [
             Expanded(
               child: ListView.builder(
-                itemCount: herMessages.length + myMessages.length,
+                itemCount: chatProvider.messageList.length,
                 itemBuilder: (context, index) {
-                  final int msgIndex = index ~/ 2;
-                  return (index % 2 == 0)
-                      ? HerMessageBubble(text: herMessages[msgIndex])
-                      : MyMessageBurbble(text: myMessages[msgIndex]);
+                  final message = chatProvider.messageList[index];
+                  return (message.fromWho == FromWho.hers)
+                      ? HerMessageBubble(message: message)
+                      : MyMessageBurbble(message: message);
                 },
               ),
             ),
